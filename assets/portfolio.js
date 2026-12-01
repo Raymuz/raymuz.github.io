@@ -86,3 +86,24 @@
     research.prepend(row);
   }
 })();
+
+/* BRSCCS — add the existing portfolio project page to the homepage mega menu. */
+(() => {
+  'use strict';
+  const target='./projects/brsccs/';
+  const heading=[...document.querySelectorAll('.mega-col .mega-eyebrow')]
+    .find(el => el.textContent.trim().includes('AI AGENTS & SYSTEMS'));
+  const column=heading?.closest('.mega-col');
+  if(!column || column.querySelector('a[href="./projects/brsccs/"]')) return;
+  const anchor=document.createElement('a');
+  anchor.href=target;
+  const name=document.createElement('span');
+  name.textContent='BRSCCS — Secure Cloud Computing';
+  const arrow=document.createElement('span');
+  arrow.setAttribute('aria-hidden','true');
+  arrow.textContent='↗';
+  anchor.append(name,arrow);
+  const before=column.querySelector('a[href="./projects/compliance-policy-guardian/"]');
+  if(before) column.insertBefore(anchor,before);
+  else column.append(anchor);
+})();
