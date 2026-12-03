@@ -107,3 +107,13 @@
   if(before) column.insertBefore(anchor,before);
   else column.append(anchor);
 })();
+
+/* Academic Tool — rename the existing NLL entry without changing its stable URL. */
+(() => {
+ 'use strict';
+ const path='./projects/nll-universal-professional-editor/';
+ for(const a of document.querySelectorAll(`a[href="${path}"]`)){
+   const label=a.querySelector('span')||a;
+   label.textContent='Academic Tool — NLL Editor & Raymuz Studio';
+ }
+})();
